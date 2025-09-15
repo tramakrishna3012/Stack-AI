@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+asyncpg
+sqlalchemy[asyncio]
+alembic
+pydantic
+python-dotenv
+aiosqlite
+python-multipart
+openai
