@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { API_BASE_URL } from '@/lib/api-config';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -23,13 +24,13 @@ export default function WorkflowBuilder() {
     queryFn: async () => {
       try {
         // Try to fetch existing workflow with integer ID
-        const response = await fetch(`http://localhost:8000/workflows/${workflowId}`);
+        const response = await fetch(`${API_BASE_URL}/workflows/${workflowId}`);
         if (response.ok) {
           return await response.json();
         }
         
         // If workflow doesn't exist, create a new one
-        const createResponse = await fetch('http://localhost:8000/workflows/', {
+        const createResponse = await fetch(`${API_BASE_URL}/workflows/`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -60,7 +61,7 @@ export default function WorkflowBuilder() {
   // Save workflow mutation
   const saveWorkflowMutation = useMutation({
     mutationFn: async ({ nodes, edges }: { nodes: any[]; edges: any[] }) => {
-      const response = await fetch('http://localhost:8000/workflows/', {
+      const response = await fetch(`${API_BASE_URL}/workflows/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -98,7 +99,7 @@ export default function WorkflowBuilder() {
   // Validate workflow mutation
   const validateWorkflowMutation = useMutation({
     mutationFn: async ({ nodes, edges }: { nodes: any[]; edges: any[] }) => {
-      const response = await fetch('http://localhost:8000/workflows/validate/', {
+      const response = await fetch(`${API_BASE_URL}/workflows/validate/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
