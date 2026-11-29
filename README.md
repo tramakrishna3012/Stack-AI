@@ -70,6 +70,9 @@ Set these in your environment:
 - `OPENAI_API_KEY` - Your OpenAI API key for AI features
 - `DATABASE_URL` - Database connection (defaults to SQLite)
 
+Frontend (`client/.env.local`, see `client/.env.example`):
+- `VITE_API_BASE_URL` - Backend base URL (defaults to `http://localhost:8000`)
+
 ## API Endpoints
 
 - `GET /` - Health check

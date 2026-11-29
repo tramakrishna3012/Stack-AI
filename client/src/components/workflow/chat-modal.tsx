@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { API_BASE_URL } from '@/lib/api-config';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -75,7 +76,7 @@ export function ChatModal({
     setIsLoading(true);
 
     try {
-      const response = await fetch(`http://localhost:8000/workflows/${workflowId}/execute`, {
+      const response = await fetch(`${API_BASE_URL}/workflows/${workflowId}/execute`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { API_BASE_URL } from '@/lib/api-config';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -41,7 +42,7 @@ export function ConfigurationPanel({
 
   const fetchDocuments = async () => {
     try {
-      const response = await fetch(`http://localhost:8000/documents/`);
+      const response = await fetch(`${API_BASE_URL}/documents/`);
       if (response.ok) {
         const docs = await response.json();
         setDocuments(docs);
@@ -70,7 +71,7 @@ export function ConfigurationPanel({
       const formData = new FormData();
       formData.append('file', file);
 
-      const response = await fetch(`http://localhost:8000/documents/upload`, {
+      const response = await fetch(`${API_BASE_URL}/documents/upload`, {
         method: 'POST',
         body: formData,
       });
@@ -83,7 +84,7 @@ export function ConfigurationPanel({
         });
         
         // Now embed the document
-        const embedResponse = await fetch(`http://localhost:8000/documents/${result.id}/embed`, {
+        const embedResponse = await fetch(`${API_BASE_URL}/documents/${result.id}/embed`, {
           method: 'POST',
         });
         
